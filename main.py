@@ -9,15 +9,18 @@ from visualization.axial_plots import plot_baseline
 def main():
     rd = ReactorData()
     result = run_baseline(rd)
-    output_dir = Path(__file__).resolve().parent / 'superFR_results_corrected'
-    output_dir.mkdir(parents=True, exist_ok=True)
-    report_file = output_dir / 'superfr_results_corrected.txt'
-    graph_file = output_dir / 'superfr_thermal_corrected.png'
-    fuel_graph_file = output_dir / 'superfr_temperatures.png'
-    diagnostic_graph_file = output_dir / 'superfr_diagnostics.png'
-    sensitivity_graph_file = output_dir / 'superfr_gap_sensitivity.png'
-    conductivity_graph_file = output_dir / 'superfr_mox_conductivity.png'
-    hot_graph_file = output_dir / 'superfr_hot_channel_comparison.png'
+    output_dir = Path(__file__).resolve().parent / 'superFR_results'
+    plots_dir = output_dir / 'plots'
+    csv_dir = output_dir / 'csv'
+    for directory in (output_dir, plots_dir, csv_dir):
+        directory.mkdir(parents=True, exist_ok=True)
+    report_file = output_dir / 'superfr_results.txt'
+    graph_file = plots_dir / 'superfr_thermal.png'
+    fuel_graph_file = plots_dir / 'superfr_temperatures.png'
+    diagnostic_graph_file = plots_dir / 'superfr_diagnostics.png'
+    sensitivity_graph_file = plots_dir / 'superfr_gap_sensitivity.png'
+    conductivity_graph_file = plots_dir / 'superfr_mox_conductivity.png'
+    hot_graph_file = plots_dir / 'superfr_hot_channel_comparison.png'
 
     write_report(rd, report_file, **{key: result[key] for key in (
         'area',
@@ -58,7 +61,8 @@ def main():
 
     print(f'Сохранён отчёт: {report_file}')
     for path in (graph_file, fuel_graph_file, diagnostic_graph_file,
-                 sensitivity_graph_file, conductivity_graph_file, hot_graph_file):
+                 sensitivity_graph_file, conductivity_graph_file,
+                 hot_graph_file):
         print(f'Сохранены графики: {path}')
 
 

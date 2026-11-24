@@ -47,5 +47,5 @@ def compare_correlations(rd, flow_cell, dh, h_in, flow_rod, hot_flow_rod,
             base['Макс. температура топлива, °C'], 2)
 
     write_correlation_reports(results, summary, output_dir)
-    plot_correlations(cases, methods, results, output_dir)
+    plot_correlations(cases, methods, results, output_dir / 'plots')
     return summary, results

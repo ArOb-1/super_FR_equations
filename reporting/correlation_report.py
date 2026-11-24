@@ -3,7 +3,7 @@ import numpy as np
 
 
 def write_correlation_reports(results, summary, output_dir):
-    detail_path = output_dir/'superfr_correlations_axial.csv'
+    detail_path = output_dir/'csv'/'superfr_correlations_axial.csv'
     with detail_path.open('w', encoding='utf-8-sig', newline='') as f:
         fieldnames = ['Канал', 'Корреляция', 'z, м', 'T воды, °C',
                       'T оболочки, °C', 'α, Вт/(м²·К)', 'T центра, °C',
@@ -21,7 +21,7 @@ def write_correlation_reports(results, summary, output_dir):
                     'q″/G, Дж/кг': row['q_over_G'],
                 })
 
-    csv_path = output_dir/'superfr_correlation_comparison.csv'
+    csv_path = output_dir/'csv'/'superfr_correlation_comparison.csv'
     with csv_path.open('w', encoding='utf-8-sig', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(summary[0]), delimiter=';')
         w.writeheader()
@@ -30,18 +30,6 @@ def write_correlation_reports(results, summary, output_dir):
     txt_path = output_dir/'superfr_correlation_comparison.txt'
     with txt_path.open('w', encoding='utf-8') as f:
         f.write('СРАВНЕНИЕ КОРРЕЛЯЦИЙ ТЕПЛООТДАЧИ ДЛЯ SUPERFR\n')
-        f.write(
-            'Косинусоидальное энерговыделение, 25 МПа. Все исходные данные, кроме корреляции α, одинаковы.\n')
-        f.write('Bishop: без поправки на входной участок.\n')
-        f.write(
-            'Mokry: применима к нормальной/улучшенной теплоотдаче в гладких вертикальных трубах;\n')
-        f.write('при ухудшенной теплоотдаче её применение не подтверждено.\n')
-        f.write(
-            'Сравнение в эквивалентной ячейке стержневой решётки — экстраполяция.\n')
-        f.write(
-            'Сходство результатов между моделями не является экспериментальной валидацией.\n')
-        f.write(
-            'При q″/G выше ориентира 600 Дж/кг отсутствие ухудшения теплоотдачи не доказано.\n\n')
         for item in summary:
             f.write(f"{item['Канал']} — {item['Корреляция']}\n")
             for key, value in item.items():
