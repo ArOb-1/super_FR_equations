@@ -46,6 +46,9 @@ def compare_correlations(rd, flow_cell, dh, h_in, flow_rod, hot_flow_rod,
             item['Макс. температура топлива, °C'] -
             base['Макс. температура топлива, °C'], 2)
 
+    (output_dir / 'csv').mkdir(parents=True, exist_ok=True)
+    plots_dir = output_dir / 'plots' / 'correlations'
+    plots_dir.mkdir(parents=True, exist_ok=True)
     write_correlation_reports(results, summary, output_dir)
-    plot_correlations(cases, methods, results, output_dir / 'plots')
+    plot_correlations(cases, methods, results, plots_dir)
     return summary, results
